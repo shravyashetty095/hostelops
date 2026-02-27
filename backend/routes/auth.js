@@ -7,7 +7,7 @@ const router = express.Router();
 // REGISTER USER
 router.post("/register", async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password, room_number } = req.body;
 
     // Check if user already exists
     const [existing] = await db.execute(
@@ -23,10 +23,10 @@ router.post("/register", async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     // Insert into database
-    await db.execute(
-      "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
-      [name, email, hashedPassword]
-    );
+    await db.query(
+  "INSERT INTO users (name, email, password, role, room_number) VALUES (?, ?, ?, 'student', ?)",
+  [name, email, hashedPassword, room_number]
+);
 
     res.send("User registered successfully!");
 
@@ -58,7 +58,7 @@ router.post("/login", async (req, res) => {
     const validPassword = await bcrypt.compare(password, user.password);
 
     if (!validPassword) {
-      return res.send("Invalid password!");
+      res.status(400).json({ message: "Invalid password!" });
     }
 
     const token = jwt.sign(

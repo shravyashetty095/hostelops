@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>HostelOps</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #5f2c82, #8e44ad);
+      color: white;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .logo-box {
+  width: 120px;
+  height: 120px;
+  background: white;
+  border-radius: 25px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.logo-box img {
+  width: 70%;
+  height: auto;
+}
+    h1 {
+      font-size: 32px;
+      margin-bottom: 5px;
+    }
+
+    p {
+      font-size: 16px;
+      opacity: 0.8;
+    }
+
+    .progress {
+      width: 300px;
+      height: 8px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 20px;
+      margin: 25px auto 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: white;
+      border-radius: 20px;
+      animation: load 3s linear forwards;
+    }
+
+    @keyframes load {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo-box">
+  <img src="assets/logohive.png" alt="HostelOps Logo">
+</div>
+
+  <h1>HostelHive</h1>
+  <p>Smart Hostel Complaint Management</p>
+
+  <div class="progress">
+    <div class="progress-bar"></div>
+  </div>
+
+  <div id="percentage">0%</div>
+
+</div>
+
+<script>
+let percent = 0;
+const interval = setInterval(() => {
+  percent++;
+  document.getElementById("percentage").innerText = percent + "%";
+  if (percent >= 100) clearInterval(interval);
+}, 30);
+
+setTimeout(() => {
+  window.location.href = "home.html";
+}, 3000);
+</script>
+
+</body>
+</html>

@@ -47,7 +47,11 @@ router.get("/all", authMiddleware, async (req, res) => {
     }
 
     const [complaints] = await db.execute(
-      "SELECT * FROM complaints"
+      `
+SELECT complaints.*, users.name, users.room_number
+FROM complaints
+JOIN users ON complaints.user_id = users.id
+`
     );
 
     res.json(complaints);
@@ -58,7 +62,7 @@ router.get("/all", authMiddleware, async (req, res) => {
 });
 
 // Admin: Update Complaint Status
-router.put("/update/:id", authMiddleware, async (req, res) => {
+router.put("/:id", authMiddleware, async (req, res) => {
   try {
     if (req.user.role !== "admin") {
       return res.send("Access denied! Admin only.");
