@@ -13,7 +13,7 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 app.use("/api/complaints", complaintRoutes);
 
-app.listen(5000, () => {
+app.listen(5000,"0.0.0.0", () => {
   console.log("Server running on port 5000");
 });
 app.get("/", (req, res) => {
